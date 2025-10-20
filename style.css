@@ -1,344 +1,370 @@
 * {
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-body,
-html {
-  align-items: center;
-  background-color: #208;
-  color: #fafafa;
-  display: flex;
-  flex-direction: column;
-  font-family: 'Arial', sans-serif;
-  justify-content: center;
-  height: 100vh;
-  width: 100vw;
-  overflow: hidden;
-  position: relative;
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    animation: backgroundShift 10s ease-in-out infinite alternate;
 }
-h1{
-  text-transform: capitalize;
-  font-family: 'Courier New', Courier, monospace;
-  opacity: 0.1;
-  font-style: italic;
-  font-size: 50px;
+
+@keyframes backgroundShift {
+    0% {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    100% {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
 }
-svg {
-  height: 100px;
-  width: 100px;
+
+.calculator-container {
+    perspective: 1000px;
+    animation: containerFloat 6s ease-in-out infinite;
 }
-input {
-  opacity: 0;
+
+@keyframes containerFloat {
+    0%, 100% {
+        transform: translateY(0px) rotateX(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotateX(2deg);
+    }
 }
-label {
-  cursor: pointer;
-  height: 100px;
-  width: 100px;
-  z-index: 2;
+
+.calculator {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.2),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: calculatorEntrance 1s ease-out;
+    transform-style: preserve-3d;
 }
-input,
-span,
-label {
-  left: calc(var(--col) * 100px);
-  position: absolute;
-  top: calc(var(--row) * 100px);
+
+@keyframes calculatorEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) rotateY(180deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateY(0deg);
+    }
 }
-circle,
-path {
-  -webkit-animation-fill-mode: forwards;
-          animation-fill-mode: forwards;
-  -webkit-animation-name: draw;
-          animation-name: draw;
+
+.display {
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+    animation: displayGlow 3s ease-in-out infinite alternate;
 }
-circle {
-  -webkit-animation-duration: 0.5s;
-          animation-duration: 0.5s;
-  stroke: #f62459;
+
+@keyframes displayGlow {
+    0% {
+        box-shadow: 
+            inset 0 2px 10px rgba(0, 0, 0, 0.3),
+            0 0 20px rgba(100, 200, 255, 0.3);
+    }
+    100% {
+        box-shadow: 
+            inset 0 2px 10px rgba(0, 0, 0, 0.3),
+            0 0 30px rgba(100, 200, 255, 0.6);
+    }
 }
-path {
-  -webkit-animation-duration: 0.25s;
-          animation-duration: 0.25s;
-  stroke: #36dbd7;
+
+.display-screen {
+    text-align: right;
+    color: #ffffff;
 }
-button {
-  cursor: pointer;
-  position: absolute;
-  bottom: 20px;
-  padding: 8px 24px;
-  border-radius: 4px;
-  border: 0;
-  background: #208;
-  font-size: 0.75rem;
-  color: #fafafa;
-  filter: drop-shadow(0 5px 5px #000);
-  transition: transform 0.1s, filter 0.1s;
+
+.previous-operand {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.6);
+    min-height: 1.5rem;
+    animation: fadeIn 0.3s ease-in;
 }
-button:hover {
-  filter: drop-shadow(0 5px 4px #000);
-  transform: translateY(1px);
+
+.current-operand {
+    font-size: 2.5rem;
+    font-weight: 300;
+    min-height: 3rem;
+    overflow: hidden;
+    animation: numberSlide 0.3s ease-out;
 }
-button:active {
-  transform: translateY(5px);
-  filter: drop-shadow(0 0 0 transparent);
+
+@keyframes numberSlide {
+    0% {
+        transform: translateX(20px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
 }
-span {
-  display: none;
-  transform: translate3d(0, 0, 3px);
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
 }
-input:checked + span {
-  display: block;
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 15px;
 }
-.o {
-  transform: rotateY(180deg) rotate(-35deg);
+
+.btn {
+    border: none;
+    border-radius: 15px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: buttonEntrance 0.6s ease-out;
+    animation-fill-mode: both;
 }
-.x path:nth-of-type(2) {
-  -webkit-animation-delay: 0.25s;
-          animation-delay: 0.25s;
+
+@keyframes buttonEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotateZ(180deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateZ(0deg);
+    }
 }
-.board {
-  height: 300px;
-  left: 50%;
-  position: absolute;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  transform-style: preserve-3d;
-  width: 300px;
+
+/* Stagger animation for buttons */
+.btn:nth-child(1) { animation-delay: 0.1s; }
+.btn:nth-child(2) { animation-delay: 0.15s; }
+.btn:nth-child(3) { animation-delay: 0.2s; }
+.btn:nth-child(4) { animation-delay: 0.25s; }
+.btn:nth-child(5) { animation-delay: 0.3s; }
+.btn:nth-child(6) { animation-delay: 0.35s; }
+.btn:nth-child(7) { animation-delay: 0.4s; }
+.btn:nth-child(8) { animation-delay: 0.45s; }
+.btn:nth-child(9) { animation-delay: 0.5s; }
+.btn:nth-child(10) { animation-delay: 0.55s; }
+.btn:nth-child(11) { animation-delay: 0.6s; }
+.btn:nth-child(12) { animation-delay: 0.65s; }
+.btn:nth-child(13) { animation-delay: 0.7s; }
+.btn:nth-child(14) { animation-delay: 0.75s; }
+.btn:nth-child(15) { animation-delay: 0.8s; }
+.btn:nth-child(16) { animation-delay: 0.85s; }
+.btn:nth-child(17) { animation-delay: 0.9s; }
+.btn:nth-child(18) { animation-delay: 0.95s; }
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
 }
-.board__line {
-  height: 10px;
-  left: calc(var(--x) * 100px);
-  position: absolute;
-  top: calc(var(--y) * 100px);
-  width: 300px;
+
+.btn:hover::before {
+    left: 100%;
 }
-.board__line path {
-  stroke: #fafafa;
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 
+        0 10px 25px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.2);
 }
-.board__line:nth-of-type(1),
-.board__line:nth-of-type(2) {
-  transform: rotate(90deg) translate(-5px, 0);
-  transform-origin: left center;
+
+.btn:active {
+    transform: translateY(0) scale(0.95);
+    animation: buttonPress 0.1s ease-out;
 }
-.board__line:nth-of-type(3),
-.board__line:nth-of-type(4) {
-  transform: translate(0, -50%);
+
+@keyframes buttonPress {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.9);
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+    100% {
+        transform: scale(0.95);
+    }
 }
-.board__line:nth-of-type(1) path {
-  -webkit-animation-delay: 0.25s;
-          animation-delay: 0.25s;
+
+.btn-number {
+    background: rgba(255, 255, 255, 0.15);
 }
-.board__line:nth-of-type(2) path {
-  -webkit-animation-delay: 0.5s;
-          animation-delay: 0.5s;
+
+.btn-number:hover {
+    background: rgba(100, 200, 255, 0.3);
+    color: #ffffff;
 }
-.board__line:nth-of-type(3) path {
-  -webkit-animation-delay: 0.75s;
-          animation-delay: 0.75s;
+
+.btn-operator {
+    background: rgba(255, 165, 0, 0.3);
+    color: #ffffff;
 }
-.board__line:nth-of-type(4) path {
-  -webkit-animation-delay: 1s;
-          animation-delay: 1s;
+
+.btn-operator:hover {
+    background: rgba(255, 165, 0, 0.5);
+    transform: translateY(-3px) scale(1.05) rotateZ(5deg);
 }
-.board__result {
-  -webkit-animation: fadeBg 0.25s 0.5s;
-          animation: fadeBg 0.25s 0.5s;
-  -webkit-animation-fill-mode: backwards;
-          animation-fill-mode: backwards;
-  background: #208;
-  display: none;
-  height: 100%;
-  left: 0;
-  margin: 0;
-  padding: 0;
-  position: absolute;
-  top: 0;
-  transform: translate3d(0, 0, 4px);
-  width: 100%;
+
+.btn-equals {
+    background: rgba(255, 69, 0, 0.4);
+    grid-row: span 2;
+    font-size: 2rem;
 }
-.result__content {
-  align-items: center;
-  -webkit-animation: flyIn 0.25s 0.75s;
-          animation: flyIn 0.25s 0.75s;
-  -webkit-animation-fill-mode: backwards;
-          animation-fill-mode: backwards;
-  background: #fafafa;
-  border-radius: 30px;
-  color: #208;
-  display: flex;
-  filter: drop-shadow(0 0px 50px #000);
-  flex-direction: column;
-  height: 100%;
-  justify-content: center;
-  left: 0;
-  margin: 0;
-  position: absolute;
-  top: 0;
-  width: 100%;
-  z-index: 3;
+
+.btn-equals:hover {
+    background: rgba(255, 69, 0, 0.6);
+    animation: equalsGlow 0.5s ease-in-out;
 }
-.result__title {
-  font-size: 1.5rem;
-  font-weight: bolder;
-  text-transform: uppercase;
+
+@keyframes equalsGlow {
+    0%, 100% {
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: 0 10px 25px rgba(255, 69, 0, 0.5);
+    }
 }
-.result__details {
-  margin: 0;
+
+.btn-clear {
+    background: rgba(220, 20, 60, 0.4);
 }
-.result__shield {
-  -webkit-animation: fadeBg 0.25s 0.5s;
-          animation: fadeBg 0.25s 0.5s;
-  -webkit-animation-fill-mode: backwards;
-          animation-fill-mode: backwards;
-  background: #208;
-  height: 100%;
-  left: 0;
-  position: absolute;
-  top: 0;
-  width: 100%;
-  z-index: 2;
+
+.btn-clear:hover {
+    background: rgba(220, 20, 60, 0.6);
+    animation: shake 0.5s ease-in-out;
 }
-.result__emoji {
-  font-size: 5rem;
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0) translateY(-3px) scale(1.05); }
+    25% { transform: translateX(-5px) translateY(-3px) scale(1.05); }
+    75% { transform: translateX(5px) translateY(-3px) scale(1.05); }
 }
-.result__icon path:nth-of-type(1) {
-  -webkit-animation-delay: 1s;
-          animation-delay: 1s;
+
+.btn-delete {
+    background: rgba(255, 140, 0, 0.3);
 }
-.result__icon path:nth-of-type(2) {
-  -webkit-animation-delay: 1.4s;
-          animation-delay: 1.4s;
+
+.btn-delete:hover {
+    background: rgba(255, 140, 0, 0.5);
 }
-.result__icon circle {
-  -webkit-animation-delay: 1s;
-          animation-delay: 1s;
+
+.btn-decimal {
+    background: rgba(75, 0, 130, 0.3);
 }
-.result__firework-icon {
-  -webkit-animation: fly 0.75s 1s;
-          animation: fly 0.75s 1s;
-  -webkit-animation-fill-mode: backwards;
-          animation-fill-mode: backwards;
-  -webkit-animation-timing-function: cubic-bezier(0, 0.64, 0.25, 1.01);
-          animation-timing-function: cubic-bezier(0, 0.64, 0.25, 1.01);
-  font-size: 2rem;
-  height: 2rem;
-  left: 50%;
-  margin-left: -1rem;
-  margin-top: -1rem;
-  opacity: 0;
-  position: absolute;
-  top: 50%;
-  transform: rotate(calc(var(--r) * 1deg)) translateY(calc(var(--y) * -1px));
-  width: 2rem;
+
+.btn-decimal:hover {
+    background: rgba(75, 0, 130, 0.5);
 }
-:checked ~ label:nth-of-type(odd),
-:checked ~ :checked ~ :checked ~ label:nth-of-type(odd),
-:checked ~ :checked ~ :checked ~ :checked ~ :checked ~ label:nth-of-type(odd),
-:checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ label:nth-of-type(odd),
-:checked ~ :checked ~ label:nth-of-type(even),
-:checked ~ :checked ~ :checked ~ :checked ~ label:nth-of-type(even),
-:checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ label:nth-of-type(even),
-:checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ label:nth-of-type(even) {
-  transform: translate3d(0, 0, 2px);
+
+.btn-zero {
+    grid-column: span 2;
 }
-:checked ~ label:nth-of-type(even),
-:checked ~ :checked ~ :checked ~ label:nth-of-type(even),
-:checked ~ :checked ~ :checked ~ :checked ~ :checked ~ label:nth-of-type(even),
-:checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ label:nth-of-type(even),
-:checked ~ :checked ~ label:nth-of-type(odd),
-:checked ~ :checked ~ :checked ~ :checked ~ label:nth-of-type(odd),
-:checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ label:nth-of-type(odd),
-:checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ label:nth-of-type(odd) {
-  transform: translate3d(0, 0, -1px);
+
+/* Ripple effect */
+.btn {
+    position: relative;
+    overflow: hidden;
 }
-:checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ :checked ~ .board__result--draw {
-  display: block;
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    transform: scale(0);
+    animation: rippleEffect 0.6s linear;
+    pointer-events: none;
 }
-#x--0:checked ~ #x--1:checked ~ #x--2:checked ~ .board__result--x,
-#x--3:checked ~ #x--4:checked ~ #x--5:checked ~ .board__result--x,
-#x--6:checked ~ #x--7:checked ~ #x--8:checked ~ .board__result--x,
-#x--0:checked ~ #x--3:checked ~ #x--6:checked ~ .board__result--x,
-#x--1:checked ~ #x--4:checked ~ #x--7:checked ~ .board__result--x,
-#x--2:checked ~ #x--5:checked ~ #x--8:checked ~ .board__result--x,
-#x--0:checked ~ #x--4:checked ~ #x--8:checked ~ .board__result--x,
-#x--2:checked ~ #x--4:checked ~ #x--6:checked ~ .board__result--x,
-#o--0:checked ~ #o--1:checked ~ #o--2:checked ~ .board__result--o,
-#o--3:checked ~ #o--4:checked ~ #o--5:checked ~ .board__result--o,
-#o--6:checked ~ #o--7:checked ~ #o--8:checked ~ .board__result--o,
-#o--0:checked ~ #o--3:checked ~ #o--6:checked ~ .board__result--o,
-#o--1:checked ~ #o--4:checked ~ #o--7:checked ~ .board__result--o,
-#o--2:checked ~ #o--5:checked ~ #o--8:checked ~ .board__result--o,
-#o--0:checked ~ #o--4:checked ~ #o--8:checked ~ .board__result--o,
-#o--2:checked ~ #o--4:checked ~ #o--6:checked ~ .board__result--o {
-  display: block;
+
+@keyframes rippleEffect {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
 }
-#x--0:checked ~ #x--1:checked ~ #x--2:checked ~ .board__result--x ~ .board__result--draw,
-#x--3:checked ~ #x--4:checked ~ #x--5:checked ~ .board__result--x ~ .board__result--draw,
-#x--6:checked ~ #x--7:checked ~ #x--8:checked ~ .board__result--x ~ .board__result--draw,
-#x--0:checked ~ #x--3:checked ~ #x--6:checked ~ .board__result--x ~ .board__result--draw,
-#x--1:checked ~ #x--4:checked ~ #x--7:checked ~ .board__result--x ~ .board__result--draw,
-#x--2:checked ~ #x--5:checked ~ #x--8:checked ~ .board__result--x ~ .board__result--draw,
-#x--0:checked ~ #x--4:checked ~ #x--8:checked ~ .board__result--x ~ .board__result--draw,
-#x--2:checked ~ #x--4:checked ~ #x--6:checked ~ .board__result--x ~ .board__result--draw,
-#o--0:checked ~ #o--1:checked ~ #o--2:checked ~ .board__result--o ~ .board__result--draw,
-#o--3:checked ~ #o--4:checked ~ #o--5:checked ~ .board__result--o ~ .board__result--draw,
-#o--6:checked ~ #o--7:checked ~ #o--8:checked ~ .board__result--o ~ .board__result--draw,
-#o--0:checked ~ #o--3:checked ~ #o--6:checked ~ .board__result--o ~ .board__result--draw,
-#o--1:checked ~ #o--4:checked ~ #o--7:checked ~ .board__result--o ~ .board__result--draw,
-#o--2:checked ~ #o--5:checked ~ #o--8:checked ~ .board__result--o ~ .board__result--draw,
-#o--0:checked ~ #o--4:checked ~ #o--8:checked ~ .board__result--o ~ .board__result--draw,
-#o--2:checked ~ #o--4:checked ~ #o--6:checked ~ .board__result--o ~ .board__result--draw {
-  display: none;
+
+/* Error animation */
+.error {
+    animation: errorShake 0.5s ease-in-out;
 }
-@-webkit-keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
+
+@keyframes errorShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
 }
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
+
+/* Success animation for calculations */
+.success {
+    animation: successPulse 0.6s ease-in-out;
 }
-@-webkit-keyframes fadeBg {
-  from {
-    background: rgba(31,58,147,0);
-  }
+
+@keyframes successPulse {
+    0% { 
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(0, 255, 0, 0.7);
+    }
+    50% { 
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(0, 255, 0, 0);
+    }
+    100% { 
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(0, 255, 0, 0);
+    }
 }
-@keyframes fadeBg {
-  from {
-    background: rgba(31,58,147,0);
-  }
-}
-@-webkit-keyframes fly {
-  0% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  5%, 50% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes fly {
-  0% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  5%, 50% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@-webkit-keyframes flyIn {
-  from {
-    transform: translateY(100%) scale(0);
-  }
-}
-@keyframes flyIn {
-  from {
-    transform: translateY(100%) scale(0);
-  }
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .calculator {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .btn {
+        height: 60px;
+        font-size: 1.3rem;
+    }
+    
+    .current-operand {
+        font-size: 2rem;
+    }
+    
+    .previous-operand {
+        font-size: 1rem;
+    }
 }
